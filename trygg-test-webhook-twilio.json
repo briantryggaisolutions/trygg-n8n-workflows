@@ -1,0 +1,44 @@
+[
+  {
+    "name": "trygg-test-webhook-twilio",
+    "active": false,
+    "nodes": [
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "trygg-test-webhook",
+          "responseMode": "onReceived",
+          "options": {}
+        },
+        "name": "Webhook",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2,
+        "position": [240, 300]
+      },
+      {
+        "parameters": {
+          "from": "+15000000000",
+          "to": "={{ $json.phone || \"+15000000001\" }}",
+          "text": "Test message from Trygg test workflow."
+        },
+        "name": "Twilio",
+        "type": "n8n-nodes-base.twilio",
+        "typeVersion": 2,
+        "position": [520, 300]
+      }
+    ],
+    "connections": {
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "Twilio",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  }
+]
